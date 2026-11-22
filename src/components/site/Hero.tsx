@@ -1,96 +1,88 @@
-import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { MessageCircle, Phone } from "lucide-react";
+import heroVideo from "@/assets/site/hero.mp4.asset.json";
+import heroVideoMobile from "@/assets/site/hero-m.mp4.asset.json";
+import poster from "@/assets/site/poster.jpg.asset.json";
 import { BUSINESS, telLink, whatsappLink } from "@/lib/data";
+import { QUOTE_MSG, btn } from "./ui";
 
-const HERO_IMG =
-  "https://images.pexels.com/photos/31983866/pexels-photo-31983866.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200";
+export const HERO_PLAYBACK_RATE = 0.7;
 
 export default function Hero() {
-  return (
-    <section id="home" aria-labelledby="hero-heading" className="border-b border-[#e3ddd0] bg-[#faf9f6]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-16">
-        {/* Copy */}
-        <div className="reveal">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#cfe3df] bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0f766e]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0f766e]" aria-hidden="true" />
-            10 years of cleaning experience
-          </p>
+  const ref = useRef<HTMLVideoElement>(null);
 
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      v.pause();
+      return;
+    }
+    const setRate = () => {
+      v.defaultPlaybackRate = HERO_PLAYBACK_RATE;
+      v.playbackRate = HERO_PLAYBACK_RATE;
+    };
+    setRate();
+    v.addEventListener("loadedmetadata", setRate);
+    v.addEventListener("play", setRate);
+    v.play().catch(() => {});
+    return () => {
+      v.removeEventListener("loadedmetadata", setRate);
+      v.removeEventListener("play", setRate);
+    };
+  }, []);
+
+  return (
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-primary-deep md:items-center"
+    >
+      <video
+        ref={ref}
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        poster={poster.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src={heroVideoMobile.url} type="video/mp4" media="(max-width: 767px)" />
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
+      <div className="bg-hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
+
+      <div className="container-site py-16 md:py-24">
+        <div className="max-w-2xl text-primary-foreground">
+          <p className="eyebrow text-sage-soft">
+            <span className="h-px w-10 bg-sage" aria-hidden="true" />
+            Yelahanka, Bengaluru · Since 10 years
+          </p>
           <h1
             id="hero-heading"
-            className="mt-5 font-serif text-[38px] font-semibold leading-[1.08] tracking-tight text-[#0c3b3b] sm:text-[52px] lg:text-[58px]"
+            className="mt-6 text-[44px] font-medium leading-[1.04] sm:text-[60px] lg:text-[76px]"
           >
-            Professional cleaning for homes &amp; buildings in Yelahanka.
+            Professional Cleaning.
+            <span className="block italic text-sage-soft">Exceptional Care.</span>
           </h1>
-
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#41534f] sm:text-[17px]">
-            Shuddhi Pro Care provides deep cleaning, glass and facade cleaning, floor, carpet, sofa and
-            office wheelchair cleaning across Yelahanka, Bengaluru. Tell us what you need cleaned —
-            we will confirm scope and quote before work begins.
+          <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-primary-foreground/85 sm:text-[18px]">
+            Reliable residential and commercial cleaning solutions delivered with care, precision and
+            experience.
           </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={whatsappLink("Hello Shuddhi Pro Care, I would like a quotation for cleaning services.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f766e] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#0c3b3b]"
-            >
-              WhatsApp for a Quote
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={telLink(BUSINESS.phones[0])}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#0c3b3b] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0c3b3b] hover:bg-[#f1ede4]"
-            >
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={telLink(BUSINESS.phones[0])} className={btn("light", "lg")}>
               <Phone className="h-4 w-4" aria-hidden="true" />
-              Call {BUSINESS.phoneDisplay[0]}
+              Call Now
+            </a>
+            <a href={whatsappLink(QUOTE_MSG)} target="_blank" rel="noopener noreferrer" className={btn("ghostLight", "lg")}>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp Us
             </a>
           </div>
-
-          <dl className="mt-9 grid max-w-xl grid-cols-3 divide-x divide-[#e3ddd0] border-y border-[#e3ddd0] py-4">
-            <div className="pr-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b6b68]">Experience</dt>
-              <dd className="mt-1 font-serif text-[20px] font-semibold text-[#0c3b3b]">10 years</dd>
-            </div>
-            <div className="px-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b6b68]">Availability</dt>
-              <dd className="mt-1 font-serif text-[20px] font-semibold text-[#0c3b3b]">24 hours</dd>
-            </div>
-            <div className="pl-4">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b6b68]">Services</dt>
-              <dd className="mt-1 font-serif text-[20px] font-semibold text-[#0c3b3b]">9 listed</dd>
-            </div>
-          </dl>
-
-          <p className="mt-4 flex items-center gap-2 text-[13.5px] text-[#5b6b68]">
-            <MapPin className="h-4 w-4 shrink-0 text-[#0f766e]" aria-hidden="true" />
-            Based in Yelahanka, Bengaluru — serving homes, offices and buildings nearby.
-          </p>
         </div>
-
-        {/* Image */}
-        <figure className="reveal relative">
-          <div className="overflow-hidden rounded-2xl border border-[#e3ddd0] bg-white p-2 shadow-[0_18px_40px_rgba(12,59,59,0.10)]">
-            <img
-              src={HERO_IMG}
-              alt="Workers cleaning the glass facade of a modern building from a lift platform"
-              className="aspect-[4/3] w-full rounded-xl object-cover"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <figcaption className="flex items-center justify-between gap-3 px-2 py-3 text-[13px] text-[#5b6b68]">
-              <span>Building glass &amp; facade cleaning</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#0c3b3b]">
-                <Clock className="h-3.5 w-3.5 text-[#0f766e]" aria-hidden="true" />
-                Open 24 hours
-              </span>
-            </figcaption>
-          </div>
-          <div className="absolute -bottom-4 left-4 rounded-xl border border-[#e3ddd0] bg-white px-4 py-3 shadow-[0_10px_24px_rgba(12,59,59,0.10)] sm:left-6">
-            <p className="font-serif text-[18px] font-semibold leading-none text-[#0c3b3b]">10 years</p>
-            <p className="mt-1 text-[12px] text-[#5b6b68]">Serving Yelahanka, Bengaluru</p>
-          </div>
-        </figure>
       </div>
     </section>
   );
