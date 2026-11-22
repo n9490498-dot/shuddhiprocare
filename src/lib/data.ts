@@ -1,0 +1,132 @@
+export const BUSINESS = {
+  name: "Shuddhi Pro Care",
+  tagline: "Cleaning & Professional Maintenance Services",
+  experience: "10 years",
+  location: "Yelahanka, Bengaluru",
+  address: "#126 Dine, Muneshwara Layout, Veersagara, Yelahanka, Bengaluru — 560064",
+  addressShort: "#126 Dine, Muneshwara Layout, Veersagara, 560064",
+  phones: ["7975812875", "8971643938"],
+  phoneDisplay: ["+91 79758 12875", "+91 89716 43938"],
+  whatsapp: "7975812875",
+  whatsappDisplay: "+91 79758 12875",
+  email: "shuddhiprocare@gmail.com",
+  hours: "Open 24 hours",
+  hoursDetail: "Available round the clock — call or WhatsApp any time for enquiries.",
+} as const;
+
+export function telLink(number: string) {
+  return `tel:+91${number}`;
+}
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/91${BUSINESS.whatsapp}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+export function mailLink(subject?: string, body?: string) {
+  const params = new URLSearchParams();
+  if (subject) params.set("subject", subject);
+  if (body) params.set("body", body);
+  const qs = params.toString();
+  return `mailto:${BUSINESS.email}${qs ? `?${qs}` : ""}`;
+}
+
+export function mapsLink() {
+  const q = encodeURIComponent(
+    "#126 Dine, Muneshwara Layout, Veersagara, Yelahanka, Bengaluru 560064"
+  );
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+export type Service = {
+  id: string;
+  name: string;
+  category: "Interior" | "Exterior & Glass";
+  short: string;
+  detail: string;
+};
+
+export const SERVICES: Service[] = [
+  {
+    id: "deep-cleaning",
+    name: "Deep Cleaning",
+    category: "Interior",
+    short: "Thorough cleaning for homes and commercial spaces.",
+    detail:
+      "Detailed cleaning of floors, surfaces, fittings and hard-to-reach areas to refresh a space that needs more than a regular clean. Suitable before moving in, after renovation, or for periodic maintenance.",
+  },
+  {
+    id: "glass-cleaning",
+    name: "Glass Cleaning",
+    category: "Exterior & Glass",
+    short: "Clear, streak-free glass for windows and partitions.",
+    detail:
+      "Cleaning of window glass, glass doors and partitions to remove dust, marks and build-up, restoring clarity and light. Work is planned around access and the size of the area.",
+  },
+  {
+    id: "building-glass-cleaning",
+    name: "Building Glass Cleaning",
+    category: "Exterior & Glass",
+    short: "Glass cleaning for multi-storey buildings.",
+    detail:
+      "Cleaning of building glass across floors for residential and commercial buildings. The scope, access method and schedule are discussed with you before work begins.",
+  },
+  {
+    id: "facade-cleaning",
+    name: "Facade Cleaning",
+    category: "Exterior & Glass",
+    short: "Exterior facade cleaning for a well-kept building.",
+    detail:
+      "Cleaning of building facades to remove dust, stains and surface build-up, helping the exterior look neat and maintained. Suitable for offices, apartments and commercial properties.",
+  },
+  {
+    id: "silicone-work",
+    name: "Silicone Work",
+    category: "Exterior & Glass",
+    short: "Silicone sealing and re-sealing work.",
+    detail:
+      "Silicone application and re-sealing for joints and edges where required. Share details of the area and condition when you enquire so the work can be assessed properly.",
+  },
+  {
+    id: "floor-cleaning",
+    name: "Floor Cleaning",
+    category: "Interior",
+    short: "Floor cleaning for homes, offices and common areas.",
+    detail:
+      "Cleaning of tiled, marble, granite and other hard floors, including stain and mark removal where possible. Floor type and area size help us quote accurately.",
+  },
+  {
+    id: "carpet-cleaning",
+    name: "Carpet Cleaning",
+    category: "Interior",
+    short: "Carpet cleaning for homes and offices.",
+    detail:
+      "Cleaning of carpets and rugs to lift embedded dust and everyday marks. Tell us the approximate size and condition of the carpet when requesting a quotation.",
+  },
+  {
+    id: "sofa-cleaning",
+    name: "Sofa Cleaning",
+    category: "Interior",
+    short: "Sofa cleaning for fabric and upholstered sofas.",
+    detail:
+      "Cleaning of sofas to freshen upholstery and remove surface dust and marks. Share the sofa type, size and number of seats for an accurate quotation.",
+  },
+  {
+    id: "office-wheelchair-cleaning",
+    name: "Office Wheelchair Cleaning",
+    category: "Interior",
+    short: "Cleaning of office wheelchairs and seating.",
+    detail:
+      "Cleaning of office wheelchairs and task seating to keep shared workspaces neat and presentable. Bulk quantities for offices can be discussed on call or WhatsApp.",
+  },
+];
+
+export const NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Why Us", href: "#why-us" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+] as const;

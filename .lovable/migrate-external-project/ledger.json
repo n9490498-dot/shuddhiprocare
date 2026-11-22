@@ -1,0 +1,7 @@
+[
+ {"capability":"code","source":"React+Vite single page","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"schema/records/auth","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"},
+ {"capability":"enquiry form","source":"WhatsApp/mailto links, no backend","outcome":"preserve","status":"verified","next_action":"none"},
+ {"capability":"external images/maps","source":"Pexels images, Google Maps embed","outcome":"preserve","status":"verified","next_action":"none"},
+ {"capability":"seo","source":"meta tags, robots, sitemap","outcome":"migrate","status":"verified","next_action":"none"}
+]
