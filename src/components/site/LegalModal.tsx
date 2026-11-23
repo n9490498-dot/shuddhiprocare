@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import { BUSINESS } from "@/lib/data";
 
@@ -98,20 +99,10 @@ const DOCS: Record<Exclude<LegalDoc, null>, { title: string; body: ReactNode }> 
     title: "Cookie Policy",
     body: (
       <>
-        <p>
-          This website is designed to work without tracking. We do not use advertising cookies,
-          analytics cookies or cross-site tracking on this site.
-        </p>
-        <h4>What this means</h4>
-        <ul>
-          <li>No cookies are set for tracking your visits.</li>
-          <li>No visitor profiling or ad targeting is performed.</li>
-          <li>Your enquiry form details are not stored in browser storage.</li>
-        </ul>
-        <p>
-          If we add analytics or other tracking in the future, this policy will be updated and
-          consent will be requested where required.
-        </p>
+        <p>The enquiry form does not write personal details to browser storage or a website database. It prepares a message that you choose to send through WhatsApp.</p>
+        <h4>Third-party services</h4>
+        <p>Google Fonts delivers the typefaces, and our hosting and media delivery providers receive standard technical request information. WhatsApp and Google Maps open only when you follow their links and apply their own policies.</p>
+        <p>We have not added advertising or analytics scripts in the website code. Hosting-level cookies or analytics have not been independently verified; this draft must be checked against the published site before approval.</p>
         <p className="notice">
           Note for the business owner: confirm with your hosting provider that no additional
           tracking cookies are set, and update this page if that changes.
@@ -149,35 +140,30 @@ export default function LegalModal({
       role="dialog"
       aria-modal="true"
       aria-label={content.title}
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-primary-deep/60 p-0 sm:items-center sm:p-6"
       onClick={onClose}
     >
       <div
-        className="modal-scroll flex max-h-[92vh] w-full max-w-2xl flex-col overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+        className="modal-scroll flex max-h-[92vh] w-full max-w-2xl flex-col overflow-y-auto rounded-t-lg bg-card shadow-2xl sm:rounded-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-[#e3ddd0] bg-white px-6 py-4">
-          <h2 className="font-serif text-[22px] font-semibold text-[#0c3b3b]">{content.title}</h2>
-          <button
+        <div className="sticky top-0 flex items-center justify-between border-b border-border bg-card px-6 py-4">
+          <h2 className="font-serif text-[22px] font-semibold text-primary">{content.title}</h2>
+          <Button variant="outline" size="icon"
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#e3ddd0] text-[#0c3b3b] hover:bg-[#f1ede4]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary hover:bg-secondary"
           >
             <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
-        <div className="legal-body px-6 py-5 text-[14.5px] leading-relaxed text-[#41534f]">
+        <div className="legal-body px-6 py-5 text-[14.5px] leading-relaxed text-muted-foreground">
+          <p className="notice"><strong>Draft — awaiting business owner review and approval.</strong></p>
           {content.body}
         </div>
       </div>
-      <style>{`
-        .legal-body h4 { font-family: var(--font-serif); font-weight: 600; color: #0c3b3b; margin: 1.25rem 0 0.4rem; font-size: 16px; }
-        .legal-body p { margin-top: 0.5rem; }
-        .legal-body ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
-        .legal-body li { margin-top: 0.25rem; }
-        .legal-body .notice { margin-top: 1.25rem; border: 1px solid #e3ddd0; background: #faf9f6; border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; }
-      `}</style>
+
     </div>
   );
 }

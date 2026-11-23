@@ -12,33 +12,8 @@ import {
 } from "lucide-react";
 import { BUSINESS, SERVICES, mailLink, mapsLink, telLink, whatsappLink } from "@/lib/data";
 
-type FormState = {
-  name: string;
-  phone: string;
-  service: string;
-  location: string;
-  message: string;
-  website: string; // honeypot — must stay empty
-};
-
-type Errors = Partial<Record<keyof FormState, string>>;
-
-const INITIAL: FormState = { name: "", phone: "", service: "", location: "", message: "", website: "" };
-
-function sanitise(value: string) {
-  return value.trim().replace(/\s+/g, " ").slice(0, 500);
-}
-
-function validate(state: FormState): Errors {
-  const errors: Errors = {};
-  const name = sanitise(state.name);
-  const phone = state.phone.replace(/[\s-]/g, "");
-  if (!name || name.length < 2) errors.name = "Please enter your name (at least 2 characters).";
-  if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) errors.phone = "Please enter a valid 10-digit Indian mobile number.";
-  if (!state.service) errors.service = "Please choose a service.";
-  if (state.message && state.message.length > 500) errors.message = "Please keep your message under 500 characters.";
-  return errors;
-}
+import { INITIAL, validate, enquiryUrl, type FormState, type Errors } from "@/lib/enquiry";
+import { Button } from "@/components/ui/button";
 
 export default function EnquiryContact() {
   const [state, setState] = useState<FormState>(INITIAL);
@@ -61,152 +36,136 @@ export default function EnquiryContact() {
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    const name = sanitise(state.name);
-    const phone = sanitise(state.phone);
-    const service = state.service;
-    const location = sanitise(state.location);
-    const message = sanitise(state.message);
-
-    const lines = [
-      "Hello Shuddhi Pro Care, I would like a quotation.",
-      "",
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      `Service required: ${service}`,
-      location ? `Location / area: ${location}` : null,
-      message ? `Details: ${message}` : null,
-    ].filter(Boolean);
-
-    const url = whatsappLink(lines.join("\n"));
     setSubmitted(true);
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(enquiryUrl(state), "_blank", "noopener,noreferrer");
   }
 
   const inputCls = (hasError?: string) =>
-    `w-full rounded-lg border bg-white px-3.5 py-3 text-[15px] text-[#12211f] placeholder:text-[#8a9a96] ${
-      hasError ? "border-red-500" : "border-[#d8d2c2] hover:border-[#b9b09a] focus:border-[#0f766e]"
+    `w-full rounded-lg border bg-card px-3.5 py-3 text-[15px] text-charcoal placeholder:text-muted-foreground ${
+      hasError ? "border-destructive" : "border-input hover:border-sage focus:border-primary"
     }`;
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="border-t border-[#e3ddd0] bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="border-t border-border bg-card">
+      <div className="container-site py-20 lg:py-28">
         <div className="reveal max-w-2xl">
-          <p className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.16em] text-[#0f766e]">
-            <span className="h-px w-8 bg-[#0f766e]" aria-hidden="true" />
+          <p className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.16em] text-primary">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
             Contact &amp; enquiry
           </p>
-          <h2 id="contact-heading" className="mt-4 font-serif text-[32px] font-semibold leading-tight tracking-tight text-[#0c3b3b] sm:text-[40px]">
+          <h2 id="contact-heading" className="mt-4 font-serif text-[36px] font-medium leading-tight text-primary sm:text-[46px]">
             Request a quotation.
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-[#41534f]">
-            Fill in the short form below and we will open WhatsApp with your enquiry ready to send.
-            Prefer to talk? Call or email us directly — we are available 24 hours.
+          <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">
+            A home, an office, a whole building — tell us what needs care.
+            Call or send us a message, any time of day.
           </p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           {/* Contact details */}
           <div className="reveal space-y-4">
-            <div className="rounded-xl border border-[#e3ddd0] bg-[#faf9f6] p-5">
-              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-[#0c3b3b]">
-                <Phone className="h-4.5 w-4.5 text-[#0f766e]" aria-hidden="true" />
+            <div className="border-b border-border pb-6">
+              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-primary">
+                <Phone className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                 Phone
               </h3>
               <ul className="mt-3 space-y-2">
                 {BUSINESS.phones.map((n, i) => (
                   <li key={n}>
-                    <a href={telLink(n)} className="text-[16px] font-semibold text-[#0c3b3b] underline-offset-4 hover:underline">
+                    <a href={telLink(n)} className="text-[16px] font-semibold text-primary underline-offset-4 hover:underline">
                       {BUSINESS.phoneDisplay[i]}
                     </a>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[13.5px] text-[#5b6b68]">Tap to call. Available 24 hours.</p>
+              <p className="mt-2 text-[13.5px] text-muted-foreground">Tap to call. Available 24 hours.</p>
             </div>
 
-            <div className="rounded-xl border border-[#e3ddd0] bg-[#faf9f6] p-5">
-              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-[#0c3b3b]">
-                <MessageCircle className="h-4.5 w-4.5 text-[#0f766e]" aria-hidden="true" />
+            <div className="border-b border-border pb-6">
+              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-primary">
+                <MessageCircle className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                 WhatsApp
               </h3>
-              <p className="mt-2 text-[16px] font-semibold text-[#0c3b3b]">{BUSINESS.whatsappDisplay}</p>
+              <p className="mt-2 text-[16px] font-semibold text-primary">{BUSINESS.whatsappDisplay}</p>
               <a
                 href={whatsappLink("Hello Shuddhi Pro Care, I would like a quotation for cleaning services.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[#0c3b3b]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-[14px] font-semibold text-primary-foreground hover:bg-primary"
               >
                 Chat on WhatsApp
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="rounded-xl border border-[#e3ddd0] bg-[#faf9f6] p-5">
-              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-[#0c3b3b]">
-                <Mail className="h-4.5 w-4.5 text-[#0f766e]" aria-hidden="true" />
+            <div className="border-b border-border pb-6">
+              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-primary">
+                <Mail className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                 Email
               </h3>
               <a
                 href={mailLink("Quotation enquiry — Shuddhi Pro Care")}
-                className="mt-2 block break-all text-[15px] font-semibold text-[#0c3b3b] underline-offset-4 hover:underline"
+                className="mt-2 block break-all text-[15px] font-semibold text-primary underline-offset-4 hover:underline"
               >
                 {BUSINESS.email}
               </a>
-              <p className="mt-2 text-[13.5px] text-[#5b6b68]">Opens your email app. We reply to enquiries as soon as we can.</p>
+              <p className="mt-2 text-[13.5px] text-muted-foreground">Opens your email app. We reply to enquiries as soon as we can.</p>
             </div>
 
-            <div className="rounded-xl border border-[#e3ddd0] bg-[#faf9f6] p-5">
-              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-[#0c3b3b]">
-                <MapPin className="h-4.5 w-4.5 text-[#0f766e]" aria-hidden="true" />
+            <div className="border-b border-border pb-6">
+              <h3 className="flex items-center gap-2 font-serif text-[18px] font-semibold text-primary">
+                <MapPin className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                 Address
               </h3>
-              <address className="mt-2 text-[15px] not-italic leading-relaxed text-[#12211f]">{BUSINESS.address}</address>
+              <address className="mt-2 text-[15px] not-italic leading-relaxed text-charcoal">{BUSINESS.address}</address>
               <a
                 href={mapsLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0f766e] underline underline-offset-4"
+                className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-primary underline underline-offset-4"
               >
                 View on Google Maps
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl bg-[#0c3b3b] p-5 text-white">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" aria-hidden="true" />
+            <div className="flex items-start gap-3 rounded-lg bg-primary p-5 text-primary-foreground">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
               <div>
                 <p className="font-serif text-[18px] font-semibold">Open 24 hours</p>
-                <p className="mt-1 text-[14px] leading-relaxed text-white/80">{BUSINESS.hoursDetail}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-primary-foreground/80">{BUSINESS.hoursDetail}</p>
               </div>
             </div>
           </div>
 
           {/* Form */}
-          <div id="enquiry" className="reveal scroll-mt-32 rounded-2xl border border-[#e3ddd0] bg-[#faf9f6] p-6 sm:p-8">
-            <h3 className="font-serif text-[22px] font-semibold text-[#0c3b3b]">Quotation enquiry form</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-[#41534f]">
-              Only the details needed to quote are asked. Nothing is stored on this website — your
-              enquiry opens in WhatsApp so you can review and send it yourself.
+          <div id="enquiry" className="reveal scroll-mt-32 rounded-lg border border-border bg-background p-6 sm:p-8">
+            <h3 className="font-serif text-[22px] font-semibold text-primary">Quotation enquiry form</h3>
+            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+              Share a few details about the work you need. We’ll confirm the scope and quotation with you.
             </p>
 
             {submitted ? (
-              <div role="status" className="mt-6 rounded-xl border border-[#bfe3dc] bg-[#e6f2f0] p-5">
-                <p className="flex items-center gap-2 font-semibold text-[#0c3b3b]">
-                  <CheckCircle2 className="h-5 w-5 text-[#0f766e]" aria-hidden="true" />
-                  WhatsApp opened with your enquiry.
+              <div role="status" className="mt-6 rounded-lg border border-sage bg-sage-soft p-5">
+                <p className="flex items-center gap-2 font-semibold text-primary">
+                  <CheckCircle2 className="h-5 w-5 text-primary" aria-hidden="true" />
+                  Your enquiry is ready to send.
                 </p>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#41534f]">
-                  If WhatsApp did not open, please call us on{" "}
-                  <a href={telLink(BUSINESS.phones[0])} className="font-semibold text-[#0c3b3b] underline underline-offset-4">
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+                  Review and send your message in WhatsApp. If it did not open, use the link below or call{" "}
+                  <a href={telLink(BUSINESS.phones[0])} className="font-semibold text-primary underline underline-offset-4">
                     {BUSINESS.phoneDisplay[0]}
                   </a>{" "}
                   or email{" "}
-                  <a href={mailLink()} className="font-semibold text-[#0c3b3b] underline underline-offset-4">
+                  <a href={mailLink()} className="font-semibold text-primary underline underline-offset-4">
                     {BUSINESS.email}
                   </a>
-                  . Your details were not saved anywhere — this site has no backend database.
+                  . Your details have not been saved on this website.
                 </p>
-                <button
+                <Button asChild variant="link" className="mt-3 px-0"><a href={enquiryUrl(state)} target="_blank" rel="noopener noreferrer">Open your enquiry in WhatsApp <ArrowUpRight aria-hidden="true" /></a></Button>
+                <Button
+                  variant="outline" size="lg"
                   type="button"
                   onClick={() => {
                     setState(INITIAL);
@@ -214,10 +173,10 @@ export default function EnquiryContact() {
                     setTouched(false);
                     setSubmitted(false);
                   }}
-                  className="mt-4 rounded-lg border border-[#0c3b3b] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#0c3b3b] hover:bg-[#f1ede4]"
+                  className="mt-4"
                 >
                   Send another enquiry
-                </button>
+                </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -237,8 +196,8 @@ export default function EnquiryContact() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="name" className="mb-1.5 block text-[13.5px] font-semibold text-[#0c3b3b]">
-                      Your name <span aria-hidden="true" className="text-red-600">*</span>
+                    <label htmlFor="name" className="mb-1.5 block text-[13.5px] font-semibold text-primary">
+                      Your name <span aria-hidden="true" className="text-destructive">*</span>
                     </label>
                     <input
                       id="name"
@@ -254,14 +213,14 @@ export default function EnquiryContact() {
                       className={inputCls(errors.name)}
                     />
                     {errors.name && (
-                      <p id="name-error" role="alert" className="mt-1.5 text-[13px] text-red-700">
+                      <p id="name-error" role="alert" className="mt-1.5 text-[13px] text-destructive">
                         {errors.name}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="phone" className="mb-1.5 block text-[13.5px] font-semibold text-[#0c3b3b]">
-                      Phone number <span aria-hidden="true" className="text-red-600">*</span>
+                    <label htmlFor="phone" className="mb-1.5 block text-[13.5px] font-semibold text-primary">
+                      Phone number <span aria-hidden="true" className="text-destructive">*</span>
                     </label>
                     <input
                       id="phone"
@@ -278,7 +237,7 @@ export default function EnquiryContact() {
                       className={inputCls(errors.phone)}
                     />
                     {errors.phone && (
-                      <p id="phone-error" role="alert" className="mt-1.5 text-[13px] text-red-700">
+                      <p id="phone-error" role="alert" className="mt-1.5 text-[13px] text-destructive">
                         {errors.phone}
                       </p>
                     )}
@@ -287,8 +246,8 @@ export default function EnquiryContact() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="service" className="mb-1.5 block text-[13.5px] font-semibold text-[#0c3b3b]">
-                      Service required <span aria-hidden="true" className="text-red-600">*</span>
+                    <label htmlFor="service" className="mb-1.5 block text-[13.5px] font-semibold text-primary">
+                      Service required <span aria-hidden="true" className="text-destructive">*</span>
                     </label>
                     <select
                       id="service"
@@ -309,13 +268,13 @@ export default function EnquiryContact() {
                       <option value="Multiple services / not sure">Multiple services / not sure</option>
                     </select>
                     {errors.service && (
-                      <p id="service-error" role="alert" className="mt-1.5 text-[13px] text-red-700">
+                      <p id="service-error" role="alert" className="mt-1.5 text-[13px] text-destructive">
                         {errors.service}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="location" className="mb-1.5 block text-[13.5px] font-semibold text-[#0c3b3b]">
+                    <label htmlFor="location" className="mb-1.5 block text-[13.5px] font-semibold text-primary">
                       Location / area
                     </label>
                     <input
@@ -332,7 +291,7 @@ export default function EnquiryContact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="mb-1.5 block text-[13.5px] font-semibold text-[#0c3b3b]">
+                  <label htmlFor="message" className="mb-1.5 block text-[13.5px] font-semibold text-primary">
                     Details about the work
                   </label>
                   <textarea
@@ -347,24 +306,24 @@ export default function EnquiryContact() {
                     aria-describedby={errors.message ? "message-error" : "message-hint"}
                     className={inputCls(errors.message)}
                   />
-                  <p id="message-hint" className="mt-1.5 text-[12.5px] text-[#5b6b68]">
+                  <p id="message-hint" className="mt-1.5 text-[12.5px] text-muted-foreground">
                     {state.message.length}/500 characters. Please do not share sensitive personal information.
                   </p>
                   {errors.message && (
-                    <p id="message-error" role="alert" className="mt-1.5 text-[13px] text-red-700">
+                    <p id="message-error" role="alert" className="mt-1.5 text-[13px] text-destructive">
                       {errors.message}
                     </p>
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0f766e] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#0c3b3b]"
+                <Button
+                  type="submit" size="siteLg"
+                  className="w-full"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   Send enquiry via WhatsApp
-                </button>
-                <p className="text-center text-[12.5px] leading-relaxed text-[#5b6b68]">
+                </Button>
+                <p className="text-center text-[12.5px] leading-relaxed text-muted-foreground">
                   Submitting opens WhatsApp with your message pre-filled. No information is stored on
                   this website. By sending, you agree to be contacted about your enquiry.
                 </p>

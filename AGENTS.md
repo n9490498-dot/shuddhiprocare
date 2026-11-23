@@ -30,3 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Imported site sections live in src/components/site and are rendered by the / route; shared business data is in src/lib/data.ts (single source for phone, email, services).
+
+- Validate and compose WhatsApp enquiries in src/lib/enquiry.ts; the client never persists form details, so feedback must describe a prepared message rather than a delivered enquiry.
+- Use hosted asset pointers for site photos and video, with separate mobile video and a poster fallback to reduce transfer size.

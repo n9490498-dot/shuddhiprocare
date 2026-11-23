@@ -81,7 +81,7 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.015em; }
+  h1, h2, h3 { font-family: var(--font-serif); letter-spacing: 0; }
   ::selection { background: var(--primary); color: var(--primary-foreground); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
 }
@@ -91,7 +91,7 @@
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
 @utility eyebrow {
   display: inline-flex; align-items: center; gap: 0.75rem;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase;
   color: var(--sage);
 }
 @utility container-site { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; @media (min-width: 640px) { padding-inline: 2rem; } }

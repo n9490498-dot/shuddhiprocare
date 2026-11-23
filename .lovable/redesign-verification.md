@@ -1,0 +1,12 @@
+# Verified redesign
+- Desktop 1440×1000 and mobile 390×844: no browser runtime errors and no horizontal document overflow.
+- Video plays muted, inline, looping at 0.7× on both sizes. Desktop file 1.57 MB, mobile file 0.94 MB; original 5.76 MB. Poster fallback supplied.
+- Scrolled to each service image on mobile: all nine decoded and rendered; all use distinct assets.
+- Mobile navigation opens and closes when a section is selected.
+- Empty enquiry blocks submission and presents name/phone/service validation. Valid sample data produces the correct WhatsApp recipient and prefilled service/location/details. No message was sent to the business during verification.
+- Both call destinations and email are correct. Cookie draft opens and closes.
+- Structured data, unique homepage metadata, robots and sitemap are present. Sitemap uses the supplied preview hostname; replace with the approved published domain at cutover. No unverified domain retained.
+- No application API keys, advertising scripts or analytics integration detected. External Google Fonts and hosting/media delivery remain. Hosted CSP/security headers and hosting-level tracking have not been verified; no legal compliance claim is made.
+- Six generated photos depict services for illustration; supplied facade photos are not described as a verified portfolio. Removed empty gallery rather than fabricate project history.
+- Physical mobile devices and actual WhatsApp/phone app handoff remain unverified. Autoplay restrictions can show the poster.
+- Publishing is explicitly not performed.

@@ -37,7 +37,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-primary-deep md:items-center"
+      className="relative isolate flex min-h-[min(850px,calc(100svh-150px))] items-end overflow-hidden bg-primary-deep md:items-center"
     >
       <video
         ref={ref}
@@ -59,7 +59,7 @@ export default function Hero() {
         <div className="max-w-2xl text-primary-foreground">
           <p className="eyebrow text-sage-soft">
             <span className="h-px w-10 bg-sage" aria-hidden="true" />
-            Yelahanka, Bengaluru · Since 10 years
+            Yelahanka, Bengaluru · 10 years of care
           </p>
           <h1
             id="hero-heading"
