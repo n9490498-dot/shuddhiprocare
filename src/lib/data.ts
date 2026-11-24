@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
     detail:
       "Detailed cleaning of floors, surfaces, fittings and hard-to-reach areas to refresh a space that needs more than a regular clean. Suitable before moving in, after renovation, or for periodic maintenance.",
     image: IMG.deep.url,
-    alt: "Cleaning professional in a green uniform wiping a granite kitchen counter during a deep clean",
+    alt: "Team of three cleaners deep cleaning a modern apartment kitchen, windows and living room",
   },
   {
     id: "glass-cleaning",
@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
     detail:
       "Silicone application and re-sealing for joints and edges where required. Share details of the area and condition when you enquire so the work can be assessed properly.",
     image: IMG.silicone.url,
-    alt: "Technician applying silicone sealant along an aluminium window frame",
+    alt: "Two technicians applying and smoothing silicone sealant along office window frames",
   },
   {
     id: "floor-cleaning",
@@ -120,7 +120,7 @@ export const SERVICES: Service[] = [
     detail:
       "Cleaning of tiled, marble, granite and other hard floors, including stain and mark removal where possible. Floor type and area size help us quote accurately.",
     image: IMG.floor.url,
-    alt: "Cleaner operating a floor scrubbing machine on a polished marble lobby floor",
+    alt: "Cleaning team scrubbing and mopping a polished marble office lobby with a safety sign in place",
   },
   {
     id: "carpet-cleaning",
@@ -130,7 +130,7 @@ export const SERVICES: Service[] = [
     detail:
       "Cleaning of carpets and rugs to lift embedded dust and everyday marks. Tell us the approximate size and condition of the carpet when requesting a quotation.",
     image: IMG.carpet.url,
-    alt: "Cleaner shampooing an office carpet with a carpet extraction machine",
+    alt: "Two cleaners shampooing office carpet and moving chairs in an open-plan office",
   },
   {
     id: "sofa-cleaning",
@@ -140,7 +140,7 @@ export const SERVICES: Service[] = [
     detail:
       "Cleaning of sofas to freshen upholstery and remove surface dust and marks. Share the sofa type, size and number of seats for an accurate quotation.",
     image: IMG.sofa.url,
-    alt: "Cleaning professional cleaning a fabric sofa with an upholstery tool",
+    alt: "Two upholstery cleaners treating and extracting a large fabric sofa in a living room",
   },
   {
     id: "office-wheelchair-cleaning",
@@ -150,7 +150,7 @@ export const SERVICES: Service[] = [
     detail:
       "Cleaning of office wheelchairs and task seating to keep shared workspaces neat and presentable. Bulk quantities for offices can be discussed on call or WhatsApp.",
     image: IMG.chair.url,
-    alt: "Cleaner cleaning the seat of an office swivel chair with an upholstery tool",
+    alt: "Team of three cleaning and sanitising rows of office chairs",
   },
 ];
 
