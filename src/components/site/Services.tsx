@@ -29,6 +29,8 @@ export default function Services() {
                   <img
                     src={s.image}
                     alt={s.alt}
+                    width={1536}
+                    height={1024}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

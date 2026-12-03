@@ -133,7 +133,7 @@ export default function EnquiryContact() {
             <div className="flex items-start gap-3 rounded-lg bg-primary p-5 text-primary-foreground">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
               <div>
-                <p className="font-serif text-[18px] font-semibold">Open 24 hours</p>
+                <p className="font-serif text-[18px] font-semibold">Enquiries 24 hours</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-primary-foreground/80">{BUSINESS.hoursDetail}</p>
               </div>
             </div>

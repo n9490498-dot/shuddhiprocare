@@ -85,7 +85,7 @@ export default function Footer({ onLegal }: { onLegal: (d: LegalDoc) => void }) 
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
-                <span>Open 24 hours</span>
+                <span>Enquiries 24 hours</span>
               </li>
             </ul>
           </div>

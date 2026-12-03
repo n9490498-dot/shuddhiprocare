@@ -19,7 +19,7 @@ describe("Verified business facts", () => {
   });
   it("preserves verified experience and availability", () => {
     expect(BUSINESS.experience).toBe("10 years");
-    expect(BUSINESS.hours).toBe("Open 24 hours");
+    expect(BUSINESS.hours).toBe("Enquiries 24 hours");
   });
   it("keeps the requested slow video speed", () => {
     expect(HERO_PLAYBACK_RATE).toBe(0.7);

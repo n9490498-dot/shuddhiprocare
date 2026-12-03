@@ -22,7 +22,7 @@ export const BUSINESS = {
   whatsapp: "7975812875",
   whatsappDisplay: "+91 79758 12875",
   email: "shuddhiprocare@gmail.com",
-  hours: "Open 24 hours",
+  hours: "Enquiries 24 hours",
   hoursDetail: "Available round the clock — call or WhatsApp any time for enquiries.",
 } as const;
 
